@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rotbisect"
+version = "0.1.0"
+description = "Find the commit that broke a code example in your README"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[project.scripts]
+rotbisect = "rotbisect.cli:main"
+
+[tool.setuptools]
+packages = ["rotbisect"]
