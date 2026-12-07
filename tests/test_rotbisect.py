@@ -111,6 +111,18 @@ class BisectTests(Env):
         self.assertIsNotNone(good)
         self.assertTrue(self.check(good).ok)
 
+    def test_non_monotonic_history_returns_a_real_flip(self):
+        from rotbisect.core import Probe, rev_list
+        revs = rev_list(self.repo, self.revs()[0], "HEAD")
+        fails = {revs[1], revs[3], revs[4], revs[-1]}  # pass, fail, pass, fail, fail, ..., fail
+        check = lambda rev: Probe(rev, rev not in fails, "")
+        res = bisect(self.repo, self.revs()[0], "HEAD", check)
+        self.assertIn(res.first_bad, fails)
+        self.assertNotIn(res.last_good, fails)
+        # first_bad directly follows last_good in first-parent order
+        order = [self.revs()[0]] + revs
+        self.assertEqual(order.index(res.first_bad), order.index(res.last_good) + 1)
+
     def test_timeout_is_a_failure(self):
         p = run_at(self.repo, "HEAD", "import time\ntime.sleep(5)\n", "python", 0.5)
         self.assertFalse(p.ok)
