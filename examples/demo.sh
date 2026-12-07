@@ -2,7 +2,7 @@
 # Builds a throwaway repo whose README example breaks at one commit, then runs rotbisect on it.
 set -e
 here="$(cd "$(dirname "$0")/.." && pwd)"
-d="$(mktemp -d)"; cd "$d"
+d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT; cd "$d"
 git init -q -b main; git config user.email d@example.com; git config user.name demo
 cat > README.md <<'MD'
 # tinylib
