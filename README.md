@@ -34,7 +34,7 @@ That output comes from `examples/demo.sh`, which builds a throwaway 11-commit re
 
 ## Limits, said plainly
 
-- It assumes one pass-to-fail flip. If an example fails, passes, then fails, you get one of the flips.
+- It assumes one pass-to-fail flip. If an example fails, passes, then fails, you get one real flip (a commit that fails right after one that passes), not necessarily the earliest. Tested in `test_non_monotonic_history_returns_a_real_flip`.
 - Only `--first-parent` history. Merge commits count as one step.
 - Dependencies come from your current environment. Old commits that need old dependencies will fail for that reason. Pin your environment first.
 - Snippets that need network, secrets or a database will fail everywhere. Check with `--good` first.
